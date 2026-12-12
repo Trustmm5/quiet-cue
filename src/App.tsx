@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { CompanionHudView } from './components/CompanionHudView';
+import { ExtensionView } from './components/ExtensionView';
 import { Footer } from './components/Footer';
 import { HistoryView } from './components/HistoryView';
 import { LiveConsole } from './components/LiveConsole';
@@ -571,6 +572,14 @@ function HostWorkspace() {
             onLaunchFloatingHud={handleLaunchFloatingHud}
             isPipSupported={isPipSupported}
             isPipOpen={isPipOpen}
+          />
+        )}
+
+        {activeTab === 'extension' && (
+          <ExtensionView
+            roomCode={roomCode}
+            companionCount={companionCount}
+            onOpenStealthTab={() => setActiveTab('stealth')}
           />
         )}
 

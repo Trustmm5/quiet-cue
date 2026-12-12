@@ -1,6 +1,6 @@
 import { PictureInPicture2 } from 'lucide-react';
 
-export type NavTab = 'live' | 'stealth' | 'context' | 'history';
+export type NavTab = 'live' | 'stealth' | 'extension' | 'context' | 'history';
 
 interface TopBarProps {
   activeTab: NavTab;
@@ -12,6 +12,7 @@ interface TopBarProps {
 const NAV_ITEMS: { id: NavTab; label: string }[] = [
   { id: 'live', label: 'Live Console' },
   { id: 'stealth', label: 'Stealth Modes' },
+  { id: 'extension', label: 'Extension' },
   { id: 'context', label: 'Prep Context' },
   { id: 'history', label: 'History' },
 ];
