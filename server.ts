@@ -403,13 +403,20 @@ async function startServer() {
       });
       return;
     }
-    socket.destroy();
+    // Leave other upgrade paths (such as Vite's vite-hmr WebSocket) for Vite's own listener
+    if (IS_PROD) {
+      socket.destroy();
+    }
   });
 
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true, hmr: false },
+      server: {
+        middlewareMode: true,
+        hmr: process.env.DISABLE_HMR === 'true' ? false : { server },
+        ws: { server },
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);

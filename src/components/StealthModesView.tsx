@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import QRCode from 'qrcode';
 import {
   Check,
   Copy,
@@ -31,19 +32,22 @@ export function StealthModesView({
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
   const [copiedUrl, setCopiedUrl] = useState(false);
 
-  const companionUrl = buildCompanionUrl(window.location.origin, roomCode);
+  const baseHref = `${window.location.origin}${window.location.pathname}`;
+  const companionUrl = buildCompanionUrl(baseHref, roomCode);
 
   useEffect(() => {
     let cancelled = false;
-    fetch('/api/qr', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url: companionUrl }),
+    QRCode.toDataURL(companionUrl, {
+      width: 240,
+      margin: 1,
+      color: {
+        dark: '#F8FAFC',
+        light: '#0B0F17',
+      },
     })
-      .then((res) => res.json())
-      .then((data: { dataUrl?: string }) => {
-        if (!cancelled && data.dataUrl) {
-          setQrDataUrl(data.dataUrl);
+      .then((dataUrl) => {
+        if (!cancelled) {
+          setQrDataUrl(dataUrl);
         }
       })
       .catch(() => {});

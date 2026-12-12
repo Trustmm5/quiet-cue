@@ -196,7 +196,32 @@ function HostWorkspace() {
       };
     };
 
-    connect();
+    fetch('/api/health')
+      .then(async (res) => {
+        const contentType = res.headers.get('content-type') ?? '';
+        if (!res.ok || !contentType.includes('application/json')) {
+          throw new Error('Static host detected');
+        }
+        return res.json() as Promise<{ ok?: boolean; geminiConfigured?: boolean }>;
+      })
+      .then((health) => {
+        if (closed) return;
+        if (health.ok) {
+          connect();
+          if (!health.geminiConfigured) {
+            setErrorBanner(
+              'GEMINI_API_KEY is not configured on the server. Add it in Settings > Secrets or your host environment variables.'
+            );
+          }
+        }
+      })
+      .catch(() => {
+        if (!closed) {
+          setErrorBanner(
+            'Backend server not detected (e.g., GitHub Pages only serves static files). Deploy this repository to a Node.js host like Render, Railway, or Cloud Run with GEMINI_API_KEY set to enable live AI answers and audio sync.'
+          );
+        }
+      });
 
     return () => {
       closed = true;
