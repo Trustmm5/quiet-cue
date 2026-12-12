@@ -1,0 +1,6 @@
+{
+  "name": "QuietCue",
+  "description": "Live interview teleprompter and stealth companion that listens to questions and streams structured answers outside screen sharing.",
+  "requestFramePermissions": ["microphone", "display-capture"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
